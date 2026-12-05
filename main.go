@@ -229,7 +229,7 @@ func (o *orchestrator) preRunCheck() error {
 		return err
 	}
 	if _, err := os.Stat(o.cfg.Build.TemplateDir); err != nil {
-		return fmt.Errorf("模板目录不可用: %w（请配置 build.template_dir 指向 HRPAuth-Web 仓库）", err)
+		return fmt.Errorf("模板目录不可用: %w（请配置 build.template_dir 指向 Armorial-WebUI 仓的本地 checkout）", err)
 	}
 	return nil
 }

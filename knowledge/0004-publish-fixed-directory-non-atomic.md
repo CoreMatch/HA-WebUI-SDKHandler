@@ -47,10 +47,10 @@ hosting (`internal/publish/publish.go::ResolveCurrent`, `main.go::handleRevision
   operator-managed external web server, and the compose template wires an
   optional nginx consumer (`ha-webui-nginx`) behind the `webui` compose
   profile (off by default).
-- **No contract drift.** HA-Contract describes this behavior accurately
+- **No contract drift.** MC-Contract describes this behavior accurately
   (sdk-package.md "Build Policy": "between the removal and the rename the
   artifacts directory is absent"), and the README describes the actual
-  remove-then-rename behavior (`README.md:L3-L6 fp=af56d41c ~ Build service that polls HRPAuth for SDK source `). The only stale description
+  remove-then-rename behavior (`README.md:L27-L27 fp=9c1c7fd3`). The only stale description
   is the in-repo package comment.
 
 ## Artifact Consumer
@@ -63,7 +63,7 @@ Who consumes the published artifacts:
     false because "当前阶段只提供 API，前端产物由其他 Web 服务器托管"
     (at this stage only the API is provided; the frontend artifacts are
     hosted by another web server).
-  - The frontend template repo's README (CoreMatch/HRPAuth-WebUI,
+  - The frontend template repo's README (CoreMatch/Armorial-WebUI,
     `README.md` "Build and deploy"): the build output is "fully static —
     serve it with any web server and configure an SPA fallback to
     `index.html`", with `htaccess.example` provided for Apache.
@@ -99,10 +99,10 @@ paths keep a JSON 404, and out-of-bounds paths are rejected
 - Commit `28c7afb0a876a362c65892e9d6c1844942cd0512` — "Replace versioned artifact storage and current link switching with direct publishes to the configured dist directory".
 - `internal/publish/publish.go::Publish` — fixed-dir publish, tmp copy, RemoveAll→Rename.
 - `internal/publish/publish.go:L1-L9 fp=0f15f53e ~ Package publish 负责把构建成功的 dist 产物原子发布到 artifacts/` — stale package doc (still mentions `artifacts/<build-id>/dist` and current-pointer switching).
-- `README.md:L3-L6 fp=af56d41c ~ Build service that polls HRPAuth for SDK source ` — describes the remove-then-rename publish behavior.
+- `README.md:L27-L27 fp=9c1c7fd3` — describes the remove-then-rename publish behavior.
 - `internal/config/config.go::CreateDefault` — code defaults `artifacts_dir`/`current_link` both `./dist`.
-- [xref] HA-Cupbearer repo: `deploy/docker-compose.yml:321-333` (`ha-webui-nginx`, `webui` profile, read-only mount of `sdkhandler-artifacts`), `deploy/nginx-sdkhandler-artifacts.conf` (SPA fallback), `deploy/config/sdkhandler.yaml.tmpl` (`serve_artifacts: false`).
+- [xref] Cupbearer repo: `deploy/docker-compose.yml:321-333` (`ha-webui-nginx`, `webui` profile, read-only mount of `sdkhandler-artifacts`), `deploy/nginx-sdkhandler-artifacts.conf` (SPA fallback), `deploy/config/sdkhandler.yaml.tmpl` (`serve_artifacts: false`).
 - [xref] HRPAuth repo `main.go::ensureTemplateRepo` — `NoRoute` returns a JSON 404 (no static hosting).
-- HRPAuth-WebUI template repo `README.md` "Build and deploy" — "serve it with any web server and configure an SPA fallback"; `htaccess.example` present.
+- Armorial-WebUI template repo `README.md` "Build and deploy" — "serve it with any web server and configure an SPA fallback"; `htaccess.example` present.
 - SamuelWiki `docs/projects/ha-webui-sdkhandler/index.md` — describes `serve_artifacts` as "off by default" but still describes the old atomic-symlink publish behavior; treat that page as stale. **Staleness handed off to the Wiki maintenance task; do not fix the Wiki from this repo.**
-- Contract: HA-Contract `docs/dev/HRPAuth/sdk-package.md` Build Policy.
+- Contract: MC-Contract `docs/dev/HRPAuth/sdk-package.md` Build Policy.

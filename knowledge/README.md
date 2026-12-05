@@ -6,7 +6,7 @@ This directory is **the project's own notebook** — ADR-style records kept for
 self-hosting and maintenance of this service.
 
 - It does **not** define external behavior. The normative contracts live in
-  [Armorial Contract](https://github.com/CoreMatch/HA-Contract), in particular
+  [Armorial Contract](https://github.com/CoreMatch/MC-Contract), in particular
   `docs/dev/HRPAuth/sdk-package.md` (SDK package format, generated frontend
   contract, build policy) and `docs/dev/HRPAuth/microservices.md`
   (`/services/sdk-packages` endpoints).
@@ -23,7 +23,7 @@ self-hosting and maintenance of this service.
 
 | ID | Title | One-line claim |
 |---|---|---|
-| [0001](0001-scope-and-positioning.md) | Scope and positioning | Build-time aggregator: polls SDK packages from HRPAuth only, injects them into the HRPAuth-WebUI template, compiles, and publishes static assets. |
+| [0001](0001-scope-and-positioning.md) | Scope and positioning | Build-time aggregator: polls SDK packages from HRPAuth only, injects them into the Armorial-WebUI template, compiles, and publishes static assets. |
 | [0002](0002-injection-overwrites-src-generated.md) | Injection overwrites `src/generated/` | Every build re-injects all SDKs and regenerates six glue files consumed by five host mount points. |
 | [0003](0003-build-policy-deviations.md) | Build policy deviations (broken promises) | The build pipeline runs no `npm install` and never reads `run_scripts`; dependencies must already exist in the template's `node_modules`. |
 | [0004](0004-publish-fixed-directory-non-atomic.md) | Publishing to a fixed directory is not atomic | Publish removes the artifacts directory and then renames a temp copy into place; there is a window with no artifacts and no version history. Intended consumer is an external operator web server; the compose template has an optional profile-gated nginx consumer (off by default). Built-in static hosting has an SPA fallback. |

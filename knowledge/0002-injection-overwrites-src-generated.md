@@ -8,7 +8,7 @@ Accepted (records current state)
 
 The handler's core job is to turn N SDK source archives plus the read-only
 frontend template into one compilable frontend. The contract defines the
-generated modules and their host consumers (HA-Contract
+generated modules and their host consumers (MC-Contract
 `docs/dev/HRPAuth/sdk-package.md`, "Generated Frontend Contract").
 
 ## Decision
@@ -47,11 +47,11 @@ Every build performs a **full, non-incremental injection**:
 | `sdk-manifest.ts` | diagnostics/metadata (not a mount point) |
 
 The six mount points are the six host components above; `sdk-manifest.ts`
-is metadata only. This matches the contract table (HA-Contract
+is metadata only. This matches the contract table (MC-Contract
 `docs/dev/HRPAuth/sdk-package.md`, "Generated Frontend Contract"). Type
 contracts come from `src/types/generated-sdk.ts` in the template repo
-(CoreMatch/HRPAuth-WebUI; verified present in the local checkout named
-`HRPAuth-Web`).
+(CoreMatch/Armorial-WebUI; verified present in the local checkout named
+`Armorial-WebUI`).
 
 ## Consequences
 
@@ -74,4 +74,4 @@ contracts come from `src/types/generated-sdk.ts` in the template repo
 - `internal/inject/extract.go::sanitizeArchivePath` — archive path sanitization.
 - `internal/inject/rewrite.go::RewriteHostImports` — host import rewriting.
 - Commits: `21c6891` (host import rewriting), `dc0926e` (profile cards), `958961c` (critical operations), `7461931` (empty list handling), `917950e` (flexible menu/dashboard entries).
-- Contract: HA-Contract `docs/dev/HRPAuth/sdk-package.md`, Generated Frontend Contract table.
+- Contract: MC-Contract `docs/dev/HRPAuth/sdk-package.md`, Generated Frontend Contract table.

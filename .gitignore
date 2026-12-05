@@ -23,7 +23,7 @@ current/
 .env
 *.local
 .trae
-HA-Contract
+MC-Contract
 HRPAuth-Wiki
 build
 1

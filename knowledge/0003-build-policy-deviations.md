@@ -10,7 +10,7 @@ The original build policy promised a pipeline of `npm install → tsc -b →
 vite build`, with `npm install` defaulting to `--ignore-scripts` and
 per-package `run_scripts: true` declarations lifting that restriction for
 individual SDKs. The package doc of the build module still describes this
-policy (`internal/build/build.go:L1-L8 fp=24eeb2b5 ~ Package build 编排 npm install → tsc -b → vite bui`). HA-Contract describes the actual
+policy (`internal/build/build.go:L1-L8 fp=24eeb2b5 ~ Package build 编排 npm install → tsc -b → vite bui`). MC-Contract describes the actual
 behavior (`docs/dev/HRPAuth/sdk-package.md` "Build Policy" and the
 `run_scripts` row of the Field Reference).
 
@@ -57,7 +57,7 @@ The generated `sdk-manifest.ts` still reports `runScripts` per package
   honoring `run_scripts: true`" does **not** hold; dependencies instead come
   preinstalled from the template.
 - SDK authors cannot add new npm dependencies through the manifest alone;
-  someone must first add and install them in the HRPAuth-WebUI template.
+  someone must first add and install them in the Armorial-WebUI template.
   There is no in-repo mechanism or documented runbook for that. Gap recorded
   as-is.
 - `internal/build/build.go:L1-L8 fp=24eeb2b5 ~ Package build 编排 npm install → tsc -b → vite bui` is a stale doc comment describing a pipeline
@@ -71,4 +71,4 @@ The generated `sdk-manifest.ts` still reports `runScripts` per package
 - `internal/build/build.go::Run` — `Run` has no install step; `RunScripts`/`IgnoreScriptsDefault` appear only as `Options` struct fields.
 - `main.go::npmInstallTemplate` — called from `main.go::ensureTemplateRepo` and `main.go::pullLatestTemplate`.
 - `internal/inject/copy.go::copyExcluded` — comment: node_modules is copied with the template.
-- HA-Contract `docs/dev/HRPAuth/sdk-package.md` — Build Policy ("there is no per-build `npm install`") and Field Reference `run_scripts` row ("the current build pipeline does not read it").
+- MC-Contract `docs/dev/HRPAuth/sdk-package.md` — Build Policy ("there is no per-build `npm install`") and Field Reference `run_scripts` row ("the current build pipeline does not read it").

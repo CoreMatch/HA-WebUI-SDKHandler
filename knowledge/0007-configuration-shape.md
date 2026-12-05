@@ -20,7 +20,7 @@ Record the verified shape:
 - Missing file: `Load` writes a default file via `CreateDefault` and then
   **exits with an error asking the operator to edit and restart**
   (`internal/config/config.go::Load`). This differs from the sibling services
-  (HA-Cupbearer / HA-Services-MaintenanceView), which continue
+  (HA-Cupbearer / Cupbearer-WebUI), which continue
   running with defaults.
 - Migration chain (`internal/config/migrations.go::migrations`):
   - `"" → 1`: baseline stamp.
@@ -36,7 +36,7 @@ Record the verified shape:
   process cwd (`internal/config/config.go::resolveRelativePaths`).
 - Defaults in code (`internal/config/config.go::CreateDefault`):
   listen `:2704`, maintenance `:2705`, poll 60s, template
-  `./HRPAuth-WebUI` (git URL `https://github.com/CoreMatch/HRPAuth-WebUI.git`),
+  `./HRPAuth-WebUI` (git URL `https://github.com/CoreMatch/Armorial-WebUI.git`),
   work `./frontend-build`, **artifacts `./dist`, current `./dist`**, state
   `./state`, `serve_artifacts: false`.
 
@@ -64,5 +64,5 @@ Record the verified shape:
 - `internal/config/config.go::ConfigVersion` (version), `internal/config/config.go::Load` (create-and-exit), `internal/config/config.go::CreateDefault`, `internal/config/config.go::applyDefaults`, `internal/config/config.go::validate` (required fields), `internal/config/config.go::resolveRelativePaths` (path resolution).
 - `internal/config/migrations.go::migrations` — migration chain.
 - `config.example.yaml (field: version)` — example values (`version: "4"`).
-- HA-Cupbearer repo `deploy/config/sdkhandler.yaml.tmpl` — compose values.
+- Cupbearer repo `deploy/config/sdkhandler.yaml.tmpl` — compose values.
 - Commits: `ef9550f` (config migration and defaults), `39e4e70` (version bump to 4), `af4155b` (OAuth2, migration 1→2), `6fa0acf` (template polling).

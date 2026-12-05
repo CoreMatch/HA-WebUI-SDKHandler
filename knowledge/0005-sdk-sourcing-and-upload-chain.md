@@ -8,7 +8,7 @@ Accepted (records current state)
 
 SDK packages must reach this handler somehow. The contract makes HRPAuth the
 single trusted broker: satellite services **upload** packages to HRPAuth, and
-this handler **pulls** them from HRPAuth only (HA-Contract
+this handler **pulls** them from HRPAuth only (MC-Contract
 `docs/dev/HRPAuth/sdk-package.md` "Design Positioning";
 `docs/dev/HRPAuth/microservices.md` endpoint table).
 
@@ -45,7 +45,7 @@ Record the verified shape of the chain:
   [xref] (`clients/core_client.go:205`). Verified against
   HRPAuth-Yggdrasil-API checkout at commit `68feb97`.
 - Upload/list/download/delete endpoints are ops (level 2) endpoints on
-  [xref] HRPAuth (HA-Contract `docs/dev/HRPAuth/microservices.md:189-193`).
+  [xref] HRPAuth (MC-Contract `docs/dev/HRPAuth/microservices.md:189-193`).
 
 ### Relationship statement
 
@@ -76,5 +76,5 @@ talk to this handler.
 - `main.go::runOnce` (hashes taken from Download), `main.go::SetETag` (ETag restore).
 - `internal/config/migrations.go::ops_token` (ops_token removal).
 - [xref] Cross-repo (HRPAuth-Yggdrasil-API @ `68feb97`): `controllers/sdk_upload.go:130-158`, `clients/core_client.go:164-165`, `clients/core_client.go:205`, `sdk/README.md`.
-- [xref] Contract: HA-Contract `docs/dev/HRPAuth/microservices.md:189-193`; `docs/dev/HRPAuth/sdk-package.md` Design Positioning / Data Flow.
+- [xref] Contract: MC-Contract `docs/dev/HRPAuth/microservices.md:189-193`; `docs/dev/HRPAuth/sdk-package.md` Design Positioning / Data Flow.
 - Commits: `af4155b` (OAuth2 client-credentials), `2c65776` (ETag handling), `b7e3705` (peek/logging/maintenance API).

@@ -125,7 +125,7 @@ func CreateDefault(path string) error {
 		},
 		Build: BuildConfig{
 			TemplateDir:          "./HRPAuth-WebUI",
-			TemplateGitURL:       "https://github.com/CoreMatch/HRPAuth-WebUI.git",
+			TemplateGitURL:       "https://github.com/CoreMatch/Armorial-WebUI.git",
 			WorkDir:              "./frontend-build",
 			ArtifactsDir:         "./dist",
 			CurrentLink:          "./dist",
@@ -198,7 +198,7 @@ func (c *Config) applyDefaults() {
 		c.Build.TemplateDir = "./HRPAuth-WebUI"
 	}
 	if c.Build.TemplateGitURL == "" {
-		c.Build.TemplateGitURL = "https://github.com/CoreMatch/HRPAuth-WebUI.git"
+		c.Build.TemplateGitURL = "https://github.com/CoreMatch/Armorial-WebUI.git"
 	}
 	if c.Build.WorkDir == "" {
 		c.Build.WorkDir = "./frontend-build"

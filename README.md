@@ -4,7 +4,7 @@
   <p><a href="./README.zh-CN.md">简体中文</a></p>
 </div>
 
-Armorial WebUI SDK Handler turns Armorial-hosted SDK packages into a single WebUI build for the existing HRPAuth-Web repository.
+Armorial WebUI SDK Handler turns Armorial-hosted SDK packages into a single WebUI build for the existing Armorial-WebUI repository.
 
 It combines service pages, rebuilds when package fingerprints change, and reinjects the complete SDK set.
 
@@ -20,7 +20,7 @@ It combines service pages, rebuilds when package fingerprints change, and reinje
 
 - [Docker image](https://hub.docker.com/r/limeight/ha-webui-sdkhandler) — published container image
 - [Armorial Wiki](https://wiki.mcnb.dev/) — ecosystem documentation
-- [Armorial API Contracts](https://github.com/CoreMatch/HA-Contract) — ecosystem API contracts
+- [Armorial API Contracts](https://github.com/CoreMatch/MC-Contract) — ecosystem API contracts
 
 ## Publication limit
 

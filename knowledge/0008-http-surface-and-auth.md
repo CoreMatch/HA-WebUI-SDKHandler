@@ -69,7 +69,7 @@ Evidence from sibling repos, as of 2026-11-04:
   `deploy/.env.example`); env vars use per-service prefixes
   (`SDKHANDLER_*` for this service).
 - **Health endpoints are exempt elsewhere** (HA-Cupbearer and
-  HA-Services-MaintenanceView expose unauthenticated `/healthz`).
+  Cupbearer-WebUI expose unauthenticated `/healthz`).
 - No rotation for static keys (manual); dynamic keys rotate on every
   `POST /services/auth-key` fetch and are revoked on heartbeat failure
   [xref] (HRPAuth `registry/heartbeat.go:66-70`). No service logs key values; no
@@ -190,4 +190,4 @@ Registered in `main.go::main` on a bare `gin.New()` with only
 - `internal/config/config.go::InternalKey` — `HRPAuthConfig.InternalKey` (`yaml:"internal_key"`).
 - `main_internal_key_test.go` — four middleware cases.
 - `config.example.yaml (field: internal_key)` — with fail-closed note.
-- [xref] Convention sources: HRPAuth-Yggdrasil-API `controllers/internal_controller.go:23-35`, `controllers/api_response.go:109-128`; HRPAuth `registry/presence.go:83-98`, `registry/heartbeat.go:38-70`, `services/auth_service.go:200-203`, `controllers/startup_controller.go:226-229`; HA-Contract `agents.md` Unified Response Format; HA-Cupbearer `deploy/config/hrpauth.yaml.tmpl` (`manage.token` ← `MANAGE_TOKEN`).
+- [xref] Convention sources: HRPAuth-Yggdrasil-API `controllers/internal_controller.go:23-35`, `controllers/api_response.go:109-128`; HRPAuth `registry/presence.go:83-98`, `registry/heartbeat.go:38-70`, `services/auth_service.go:200-203`, `controllers/startup_controller.go:226-229`; MC-Contract `agents.md` Unified Response Format; HA-Cupbearer `deploy/config/hrpauth.yaml.tmpl` (`manage.token` ← `MANAGE_TOKEN`).

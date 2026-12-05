@@ -4,7 +4,7 @@
   <p><a href="./README.md">English</a></p>
 </div>
 
-Armorial WebUI SDK Handler 将 Armorial 托管的 SDK 包构建为供现有 HRPAuth-Web 仓库使用的单一 WebUI。
+Armorial WebUI SDK Handler 将 Armorial 托管的 SDK 包构建为供现有 Armorial-WebUI 仓库使用的单一 WebUI。
 
 它整合各服务页面，在包指纹变化时重新构建，并完整重新注入整套 SDK。
 
@@ -20,7 +20,7 @@ Armorial WebUI SDK Handler 将 Armorial 托管的 SDK 包构建为供现有 HRPA
 
 - [Docker 镜像](https://hub.docker.com/r/limeight/ha-webui-sdkhandler) — 已发布的容器镜像
 - [Armorial Wiki](https://wiki.mcnb.dev/) — 生态文档
-- [Armorial API Contracts](https://github.com/CoreMatch/HA-Contract) — 生态 API 契约
+- [Armorial API Contracts](https://github.com/CoreMatch/MC-Contract) — 生态 API 契约
 
 ## 发布限制
 
