@@ -101,6 +101,12 @@ func Load(path string) (*Config, error) {
 	cfg.configPath = path
 
 	cfg.applyDefaults()
+	if id, secret := os.Getenv("SDKHANDLER_CLIENT_ID"), os.Getenv("SDKHANDLER_CLIENT_SECRET"); id != "" || secret != "" {
+		if id == "" || secret == "" {
+			return nil, fmt.Errorf("SDKHANDLER_CLIENT_ID and SDKHANDLER_CLIENT_SECRET must be supplied together")
+		}
+		cfg.HRPAuth.ClientID, cfg.HRPAuth.ClientSecret = id, secret
+	}
 	if err := cfg.validate(); err != nil {
 		return nil, err
 	}
