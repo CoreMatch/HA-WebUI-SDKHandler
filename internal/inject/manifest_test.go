@@ -165,6 +165,11 @@ func TestValidateManifestContributions(t *testing.T) {
 		t.Fatalf("expected contribution-only manifest to be valid, got %v", errs)
 	}
 
+	m.Contributions[0].Surface = ContributionSurfaceDashboardNavigation
+	if errs := ValidateManifest(m); len(errs) > 0 {
+		t.Fatalf("expected dashboard navigation contribution to be valid, got %v", errs)
+	}
+
 	m.Contributions[0].Surface = "unknown.surface"
 	m.Contributions[0].Module = "../escape"
 	m.Contributions[0].Label = " "

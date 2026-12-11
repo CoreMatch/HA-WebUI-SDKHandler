@@ -23,7 +23,10 @@ import (
 // SchemaVersion 是当前支持的 manifest 版本。
 const SchemaVersion = 1
 
-const ContributionSurfaceRegisterProviders = "register.providers"
+const (
+	ContributionSurfaceRegisterProviders   = "register.providers"
+	ContributionSurfaceDashboardNavigation = "dashboard.navigation"
+)
 
 // ContributionEntry 是 manifest.contributions 项。
 type ContributionEntry struct {
@@ -191,7 +194,9 @@ func ValidateManifest(m *Manifest) []string {
 			errs = append(errs, fmt.Sprintf("contributions[%d].id 重复: %s", i, contribution.ID))
 		}
 		contributionIDs[contribution.ID] = true
-		if contribution.Surface != ContributionSurfaceRegisterProviders {
+		switch contribution.Surface {
+		case ContributionSurfaceRegisterProviders, ContributionSurfaceDashboardNavigation:
+		default:
 			errs = append(errs, fmt.Sprintf("contributions[%d].surface 不支持: %s", i, contribution.Surface))
 		}
 		if strings.TrimSpace(contribution.Label) == "" {
