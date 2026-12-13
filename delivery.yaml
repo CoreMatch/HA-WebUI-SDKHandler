@@ -1,0 +1,48 @@
+# HA-WebUI-SDKHandler 交付配置（grail ci）。
+# 本仓声明自身的构建配方与运行需求；生产拓扑、依赖顺序与退役意图见环境清单
+# ../../maintanance/Cupbearer/deploy/environments/production.yaml（路径按 HA 工作区
+# 的分组目录布局；单仓 CI 需把 CoreMatch/Cupbearer 检出到同一相对位置）。
+# 令牌只从环境变量读取，秘密不进本文件（见 Grail README）。
+projects:
+  sdkhandler:
+    repo: .
+    git_repo: CoreMatch/HA-WebUI-SDKHandler
+    service_id: ha-webui-sdkhandler
+    grail_project: sdkhandler
+    channel: ci
+    build:
+      check:
+        - go vet ./...
+        - go test ./...
+      build:
+        - 'CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o ./build/sdkhandler .'
+      platforms: [linux-amd64]
+      artifacts:
+        - {resource: sdkhandler, path: build/sdkhandler, platform: linux-amd64}
+    # 持客户端凭据轮询 Armorial，属运行期依赖；跨服务顺序见环境清单。
+    depends_on: []
+    desired:
+      manager: aapanel
+      install_root: /www/wwwroot/sdkh
+      work_dir: ""
+      binary_name: sdkhandler
+      panel_name: ha-webui-sdkhandler
+      ports:
+        - {name: http, port: 2704}
+        - {name: maintenance, port: 2705}
+      domains: []
+      health: {kind: http, target: /health, expect_status: 200}
+      config_refs: [config.yaml]
+    migrations: []
+    constraints:
+      baseline: ""
+      change_scope: [binary]
+      required_capabilities: [read, modify, start, recover]
+      verification: ["health /health 200", "smoke build-status"]
+      approval_required: false
+environments:
+  production:
+    grail_base_url: http://www.lan:2780
+    cupbearer_base_url: http://www.lan:2700
+    env_manifest: ../../maintanance/Cupbearer/deploy/environments/production.yaml
+    platform: linux-amd64
