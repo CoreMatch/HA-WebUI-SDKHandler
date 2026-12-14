@@ -299,6 +299,7 @@ func writeSDKDashboard(dir string, sdks []*Sdk) error {
 				}
 				b.WriteString("    key: " + jsString(key) + ",\n")
 				b.WriteString("    label: " + jsString(de.Label) + ",\n")
+				b.WriteString("    path: " + jsString(de.Path) + ",\n")
 				b.WriteString("    element: <" + ident + " />,\n")
 				b.WriteString("  },\n")
 			}

@@ -114,10 +114,10 @@ func TestWriteSDKDashboardMultiPage(t *testing.T) {
 	if !strings.Contains(got, "const SdkDashMultiSvc0 = lazy") || !strings.Contains(got, "const SdkDashMultiSvc1 = lazy") {
 		t.Errorf("missing lazy components: %s", got)
 	}
-	if !strings.Contains(got, `key: "multi-svc-0"`) || !strings.Contains(got, `label: "D1"`) {
+	if !strings.Contains(got, `key: "multi-svc-0"`) || !strings.Contains(got, "label: \"D1\",\n    path: \"/p1\"") {
 		t.Errorf("missing first dashboard item: %s", got)
 	}
-	if !strings.Contains(got, `key: "multi-svc-1"`) || !strings.Contains(got, `label: "D2"`) {
+	if !strings.Contains(got, `key: "multi-svc-1"`) || !strings.Contains(got, "label: \"D2\",\n    path: \"/p2\"") {
 		t.Errorf("missing second dashboard item: %s", got)
 	}
 }
