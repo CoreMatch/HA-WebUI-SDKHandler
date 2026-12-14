@@ -26,7 +26,8 @@ projects:
       install_root: /www/wwwroot/sdkh
       work_dir: ""
       binary_name: sdkhandler
-      panel_name: ha-webui-sdkhandler
+      # 宝塔 Go 项目名实测是下划线（sites 表），不等于 service_id；守卫按此名调用面板接口。
+      panel_name: ha_webui_sdkhandler
       ports:
         - {name: http, port: 2704}
         - {name: maintenance, port: 2705}

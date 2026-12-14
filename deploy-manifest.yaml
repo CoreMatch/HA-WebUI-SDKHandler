@@ -26,7 +26,10 @@ facts:
       port_name: http
       path: /health
       expect_status: 200
-      timeout_seconds: 5
+      # 2026-12-14 生产切换第二段实测：5s 使守卫 wait 预算为负，首跑判
+      # start_failed；改 30 后通过（design/phaseF-evidence/phase2/sdkh-retry.log）。
+      # 本仓清单是单一事实源，节点副本随第三段重导入追平此值。
+      timeout_seconds: 30
       interval_seconds: 30
       retries: 3
   smoke:
@@ -72,11 +75,24 @@ facts:
   static_assets: ""
 
 baremetal:
+  # 受保护路径（契约 1.19.0 / 规格 §9 D4）：交付物替换前捕获为基线快照，相对
+  # 安装根 /www/wwwroot/sdkh。口径 = facts.config + facts.data_dirs 顶层目录
+  # （artifacts 清单在册、盘上尚未创建，捕获时按「缺失路径」如实记录）。
+  # 不纳入（体积/可重建性，实测 du -sh）：frontend-build 1.6G 构建工作区、
+  # HRPAuth-WebUI 392M 前端仓检出、dist 1.5M 前端产物——全部由本服务的构建
+  # 流水线重新产出，进基线会让每份快照爆到 GB 级、retention（3 份/24h）不可承受；
+  # current/、releases/、incoming/、.cupbearer*（编排器自有布局与记账）。
+  protected_paths:
+    - config.yaml
+    - state
+    - artifacts
   process:
     manager: aapanel
-    # 守卫纳管（orchestration.panel_guard.enabled 时生效）：面板项目名沿用
-    # project=ha-webui-sdkhandler，project_exe 必须指向 <root>/current/sdkhandler。
-    panel: {}
+    # 守卫纳管（orchestration.panel_guard.enabled 时生效）：面板 Go 项目名是
+    # `ha_webui_sdkhandler`（宝塔 sites 表实测，下划线，不等于清单项目名
+    # ha-webui-sdkhandler），project_exe 必须指向 <root>/current/sdkhandler。
+    panel:
+      project_name: ha_webui_sdkhandler
   install:
     # PROD-FILEREFRESH-20261107 §1：二进制在位路径 /www/wwwroot/sdkh/sdkhandler
     root: /www/wwwroot/sdkh
