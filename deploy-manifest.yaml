@@ -70,9 +70,25 @@ facts:
     # 模板版本 = 模板首行 version: "4"（代码 config.ConfigVersion 同为 "4"）。
     - path: config.yaml
       template_version: "4"
-  # 构建产物（前端发布物）在 ./artifacts，但生产 serve_artifacts: false，
-  # 本服务不托管静态站（托管方为可选 nginx），故 static_assets 留空。
-  static_assets: ""
+  # 构建产物（前端发布物）输出目录相对安装根为 ./dist（生产配置
+  # build.artifacts_dir，publisher 直接对该目录先删后 rename；模板默认
+  # ./artifacts 在生产被覆盖）。Apache 经 Cupbearer 纳管直接服务
+  # /www/wwwroot/sdkh/dist，本服务 serve_artifacts 保持 false（不自托管）。
+  static_assets: "./dist"
+  # producer 站点声明（提案 cupbearer-static-sites.md §3）：只有显式
+  # static_site 才纳入站点管理。本清单是单一事实源，Grail 按
+  # pinned 修订读取并展开为 sites 成员 armorial-webui；内容升级由本服务
+  # 构建流水线负责，Cupbearer 只管理面板配置，无自动内容回滚。
+  static_site:
+    service_id: armorial-webui
+    content_source: producer
+    routing: spa
+    index: index.html
+    probes:
+      - {path: /, status: 200, file: index.html}
+      - {path: /login, status: 200, file: index.html}
+      - {path: /config.json, status: 200, file: config.json}
+      - {path: /assets/missing.js, status: 404}
 
 baremetal:
   # 受保护路径（契约 1.19.0 / 规格 §9 D4）：交付物替换前捕获为基线快照，相对
